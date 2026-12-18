@@ -1,0 +1,45 @@
+[project]
+name = "lidy-us-trader"
+version = "0.1.0"
+description = "Lidy Trade dashboard and paper-trading toolkit for US/KR market monitoring and guarded Korea Investment Open API orders."
+requires-python = ">=3.14"
+dependencies = [
+    "PyJWT>=2.9.0",
+    "pg8000>=1.31.0",
+    "requests>=2.32.0",
+    "websocket-client>=1.8.0",
+]
+
+[project.scripts]
+lidy-trade = "kis_us_trader.cli:main"
+lidy-trade-ui = "kis_us_trader.server:main"
+lidy-trade-collector = "kis_us_trader.collector:main"
+lidy-trade-paper = "kis_us_trader.paper:main"
+lidy-us = "kis_us_trader.cli:main"
+lidy-us-ui = "kis_us_trader.server:main"
+lidy-us-collector = "kis_us_trader.collector:main"
+lidy-us-kis-ws = "kis_us_trader.overseas_ws:main"
+lidy-us-paper = "kis_us_trader.paper:main"
+lidy-kr-live-collector = "kis_us_trader.domestic_ws:main"
+lidy-kr-kiwoom-bridge = "kis_us_trader.kiwoom_bridge_ws:main"
+lidy-us-kiwoom-bridge = "kis_us_trader.kiwoom_us_bridge_ws:main"
+kis-us = "kis_us_trader.cli:main"
+kis-us-ui = "kis_us_trader.server:main"
+kis-us-collector = "kis_us_trader.collector:main"
+kis-us-paper = "kis_us_trader.paper:main"
+upbit-scalper = "upbit_trader.cli:main"
+upbit-scalper-ui = "upbit_trader.server:main"
+bithumb-scalper = "bithumb_trader.cli:main"
+bithumb-scalper-ui = "bithumb_trader.server:main"
+kiwoom-rest = "kiwoom_trader.cli:main"
+lidy-kr-kiwoom-mock-executor = "kiwoom_trader.mock_executor:main"
+lidy-us-kiwoom-mock-executor = "kiwoom_trader.us_mock_executor:main"
+lidy-us-kiwoom-sync = "kiwoom_trader.us_account_sync:main"
+
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["kis_us_trader*", "upbit_trader*", "bithumb_trader*", "kiwoom_trader*"]

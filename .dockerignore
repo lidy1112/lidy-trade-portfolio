@@ -1,0 +1,14 @@
+.git
+.gitignore
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+*.egg-info
+build
+logs
+.env
+.env.*
+.kis_token_*.json
+.kiwoom_token*.json
+

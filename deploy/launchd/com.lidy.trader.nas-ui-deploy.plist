@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.lidy.trader.nas-ui-deploy</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/zsh</string>
+    <string>/Users/idaeu/Documents/자동매매API/scripts/deploy_nas_ui.sh</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/idaeu/Documents/자동매매API</string>
+  <key>StartCalendarInterval</key>
+  <array>
+    <!-- Domestic KRX open 09:00 KST -> deploy 08:30 KST. -->
+    <dict><key>Hour</key><integer>8</integer><key>Minute</key><integer>30</integer></dict>
+    <!-- US open 09:30 ET -> 22:00 KST in daylight time. -->
+    <dict><key>Hour</key><integer>22</integer><key>Minute</key><integer>0</integer></dict>
+    <!-- US open 09:30 ET -> 23:00 KST in standard time. -->
+    <dict><key>Hour</key><integer>23</integer><key>Minute</key><integer>0</integer></dict>
+  </array>
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>StandardOutPath</key>
+  <string>/Users/idaeu/Documents/자동매매API/logs/nas-ui-deploy.stdout.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/idaeu/Documents/자동매매API/logs/nas-ui-deploy.stderr.log</string>
+</dict>
+</plist>

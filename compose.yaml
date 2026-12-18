@@ -1,0 +1,28 @@
+services:
+  web:
+    build:
+      context: .
+    image: lidy-trade:local
+    command: python -u -m kis_us_trader.server --host 0.0.0.0 --port 8765 --env-file .env
+    env_file:
+      - .env
+    environment:
+      LIDY_DEPLOYMENT_MODE: container
+      CUSTOM_SYMBOLS_FILE: /app/data/custom_symbols.json
+    restart: unless-stopped
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:18765:8765"
+    volumes:
+      - lidy-trade-data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/', timeout=5).read(1)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  lidy-trade-data:

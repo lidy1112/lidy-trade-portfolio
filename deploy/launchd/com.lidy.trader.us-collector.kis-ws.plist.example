@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.lidy.trader.us-kis-ws</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/idaeu/Documents/자동매매API/.venv/bin/python</string>
+    <string>-u</string>
+    <string>-m</string>
+    <string>kis_us_trader.overseas_ws</string>
+    <string>--symbols</string>
+    <string>SP500</string>
+    <string>--max-symbols</string>
+    <string>40</string>
+    <string>--env-file</string>
+    <string>.env</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/idaeu/Documents/자동매매API</string>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>10</integer>
+  <key>StandardOutPath</key>
+  <string>/Users/idaeu/Documents/자동매매API/logs/us-kis-ws.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/idaeu/Documents/자동매매API/logs/us-kis-ws.err.log</string>
+</dict>
+</plist>
